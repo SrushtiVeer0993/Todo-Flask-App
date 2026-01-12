@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <main class="container">
+        <div class="mx-auto col-4 border border-dark rounded p-4 mt-4">
+            <form method="post" action="{{ url_for('index') }}">
+                <div class="mb-3">
+                    <label for="exampleInputtask" class="form-label">Task</label>
+                    <input type="text" class="form-control" id="exampleInputtask" name="task" aria-describedby="emailHelp">
+                </div>
+                <div class="mb-3">
+                    <label for="TextareaDescription" class="form-label">Description</label>
+                    <textarea class="form-control" placeholder="Add the task description" id="TextareaDescription" name="description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </div>
+        <div class="all-tasks mx-auto w-75 p-4 mt-4">
+            <div class="task-list">
+                <table class="table table-bordered border-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                    <th scope="col">Sr no.</th>
+                    <th scope="col">Task</th>
+                    <th scope="col">Task Description</th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                    {% for task in tasks %}
+                    <tr>
+                    <th scope="row">{{ loop.index }}</th>
+                    <td>{{ task.task }}</td>
+                    <td>{{ task.description }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </main>
+{% endblock %}
