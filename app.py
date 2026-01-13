@@ -85,6 +85,37 @@ def logout():
     session.pop('username', None)
     return redirect(url_for('login'))          
                       
+@app.route('/delete/<int:task_id>',methods=['GET','POST'])
+def delete_task(task_id):
+    if 'user_id' not in session:
+          return redirect(url_for('login'))
+    task = db.session.get(Task, task_id)
+    if task and task.user_id == session['user_id']:
+        db.session.delete(task)
+        db.session.commit()
+        flash("Task deleted successfully")
+        return redirect(url_for("index"))
+    else:
+        flash("Task not found or unauthorized")
+    return redirect(url_for("index"))
+
+@app.route('/update/<int:task_id>',methods=['GET','POST'])
+def edit_task(task_id):
+    if 'user_id' not in session:
+          return redirect(url_for('login'))
+    task = db.session.get(Task, task_id)
+    if not task or task.user_id != session['user_id']:
+        flash("Task not found or unauthorized")
+        return redirect(url_for("index"))
+    if request.method == 'POST':
+        task.task = request.form.get('task')
+        task.description = request.form.get('description')
+        db.session.commit()
+        flash("Task updated successfully")
+        return redirect(url_for("index"))
+    return render_template('edit.html', task=task)    
+
+                      
 @app.route('/',methods=['GET','POST'])
 def index():
     if 'user_id' not in session:
